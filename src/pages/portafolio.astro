@@ -5,7 +5,9 @@ import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
 import { portfolioAreas, featuredProjectSlug, hasProjects, servicesWithProjects } from '../data/portfolio';
 import { services } from '../data/services';
-import { whatsappUrl } from '../data/site';
+import { whatsappLink } from '../data/site';
+// WhatsApp desde el portafolio, con contexto
+const waPortfolio = whatsappLink('Hola, vi el portafolio de SG Cities 👋 Me gustaría platicar sobre un proyecto.');
 import { projects, projectsFor } from '../data/projects';
 
 // Solo áreas con proyectos reales; las demás vuelven solas al agregar proyectos.
@@ -144,7 +146,7 @@ const schema = {
         </div>
         <div class="button-row">
           <a class="button button--light" href="/#contacto">Enviar solicitud</a>
-          {whatsappUrl && <a class="button button--outline-light" href={whatsappUrl} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> WhatsApp</a>}
+          {waPortfolio && <a class="button button--outline-light" href={waPortfolio} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> WhatsApp</a>}
         </div>
       </div>
     </section>

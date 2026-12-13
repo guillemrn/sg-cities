@@ -5,7 +5,9 @@ export const site = {
   // Experimental: cursor tipo CAD en el hero (solo escritorio). false para apagarlo.
   cadCursor: true,
   // Número en formato internacional sin "+" ni espacios, p. ej. "5213312345678"
-  whatsapp: "5213300000000", // TODO: reemplazar por el número real
+  whatsapp: "523349277394",
+  // Teléfono: "display" es como se lee; "tel" es para el enlace de llamada
+  phone: { display: "33 4927 7394", tel: "+523349277394" },
   facebook: "https://www.facebook.com/SGcities/",
   linkedin: "https://www.linkedin.com/company/sgcities/",
   instagram: "", // TODO: el cliente lo pidió en la portada; vacío = no se muestra
@@ -14,9 +16,11 @@ export const site = {
   credit: { name: "Guillermo Moreno", url: "https://guillermoml.com" },
 };
 
-export const whatsappUrl = site.whatsapp
-  ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hola, me interesa platicar sobre un proyecto con SG Cities.")}`
-  : "";
+// Mensaje que aparece ya escrito al abrir WhatsApp. Cada página puede pasar uno propio.
+export const whatsappMessage = "Hola, vengo del sitio web de SG Cities 👋 Me gustaría platicar sobre un proyecto.";
+export const whatsappLink = (message: string = whatsappMessage) =>
+  site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}` : "";
+export const whatsappUrl = whatsappLink();
 
 // Cifras de la franja del hero. Solo datos confirmados por el cliente.
 // Ejemplo: { value: "+15", label: "años de experiencia" }
